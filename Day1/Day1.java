@@ -32,7 +32,7 @@ public class Day1 {
         System.out.println(keys);
         System.out.println();
 
-        long answer = map.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(3)
+        int answer = map.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(3)
                 .map(Map.Entry::getKey).mapToInt(Integer::parseInt).reduce(1, (a, b) -> a * b);
         System.out.println(answer);
     }
