@@ -1,4 +1,4 @@
-package Day1;
+package Day1.Part2;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -31,8 +31,7 @@ public class Day1 {
                 .map(Map.Entry::getKey).collect(Collectors.toList());
         System.out.println(keys);
         System.out.println();
-
-        int answer = map.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(3)
+        int answer = map.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue()).limit(3)
                 .map(Map.Entry::getKey).mapToInt(Integer::parseInt).reduce(1, (a, b) -> a * b);
         System.out.println(answer);
     }
